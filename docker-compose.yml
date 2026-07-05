@@ -1,0 +1,37 @@
+# docker-compose.yml لتشغيل البوت محلياً أو على خادم
+# الاستخدام: docker-compose up -d
+
+version: "3.8"
+
+services:
+  telegram-bot:
+    build: .
+    container_name: video-downloader-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # حفظ السجلات محلياً
+      - ./logs:/app/logs
+      # مجلد التنزيلات المؤقتة (يُفضل تركه داخل الحاوية)
+      - bot_downloads:/app/downloads
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TZ=Asia/Riyadh
+    # إعادة التشغيل عند الفشل
+    deploy:
+      restart_policy:
+        condition: on-failure
+        max_attempts: 5
+        window: 120s
+    # حدود الموارد
+    mem_limit: 512m
+    cpus: "1.0"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os; os.path.exists('/app/bot.py')"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  bot_downloads:

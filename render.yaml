@@ -1,0 +1,25 @@
+# ملف تكوين Render
+# يُستخدم للنشر التلقائي على render.com
+
+services:
+  - type: web
+    name: telegram-video-bot
+    runtime: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python bot.py"
+    healthCheckPath: "/health"
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_ID
+        sync: false
+      - key: ALLOWED_USER_IDS
+        sync: false
+      - key: MAX_FILE_SIZE_BYTES
+        value: 52428800
+      - key: MAX_VIDEO_DURATION
+        value: 1800

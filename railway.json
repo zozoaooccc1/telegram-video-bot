@@ -1,0 +1,13 @@
+# ملف تكوين Railway
+# يُستخدم للنشر التلقائي على railway.app
+
+[deploy]
+startCommand = "python bot.py"
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 5
+
+[build]
+builder = "NIXPACKS"
+
+[build.env]
+PYTHON_VERSION = "3.11"
